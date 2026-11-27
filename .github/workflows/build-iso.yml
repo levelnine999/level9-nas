@@ -1,0 +1,28 @@
+name: Build Level9 NAS ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Build-Tools installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mmdebstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools debian-archive-keyring
+
+      - name: Level9 NAS ISO bauen
+        run: |
+          chmod +x build-level9-iso.sh
+          sudo ./build-level9-iso.sh
+
+      - name: Fertige ISO als Download bereitstellen
+        uses: actions/upload-artifact@v4
+        with:
+          name: level9-nas-iso
+          path: output/level9-nas-*.iso
+          retention-days: 14
