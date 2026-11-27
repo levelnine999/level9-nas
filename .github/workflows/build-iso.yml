@@ -17,6 +17,7 @@ jobs:
 
       - name: Level9 NAS ISO bauen
         run: |
+          sed -i 's/\r$//' build-level9-iso.sh
           chmod +x build-level9-iso.sh
           sudo ./build-level9-iso.sh
 
