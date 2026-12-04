@@ -457,10 +457,10 @@ fi
 EOF
 
 # 9. Chroot vorbereiten, ZFS, Sanoid/Syncoid & Docker installieren
-mount --bind /dev "${ROOTFS}/dev"
-mount --bind /dev/pts "${ROOTFS}/dev/pts"
-mount -t proc proc "${ROOTFS}/proc"
-mount -t sysfs sys "${ROOTFS}/sys"
+mountpoint -q "${ROOTFS}/dev" || mount --bind /dev "${ROOTFS}/dev"
+mountpoint -q "${ROOTFS}/dev/pts" || mount --bind /dev/pts "${ROOTFS}/dev/pts"
+mountpoint -q "${ROOTFS}/proc" || mount -t proc proc "${ROOTFS}/proc"
+mountpoint -q "${ROOTFS}/sys" || mount -t sysfs sys "${ROOTFS}/sys"
 
 chroot "${ROOTFS}" /bin/bash -c '
   set -euo pipefail
