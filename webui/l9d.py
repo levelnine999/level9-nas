@@ -400,7 +400,6 @@ def collect_temperatures():
             dev = parts[0]
             if dev.startswith(("loop", "sr", "zram", "md")):
                 continue
-            # -n standby verhindert zuverlaessig das Aufwecken schlafender SAS/SATA-Platten
             rc_s, sout, _ = run_cmd(["smartctl", "-n", "standby", "-A", f"/dev/{dev}"], timeout=6)
             if "STANDBY" in sout.upper():
                 disk_temps[dev] = "Standby"
