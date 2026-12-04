@@ -2,6 +2,8 @@ name: Build Level9 NAS ISO
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
